@@ -28,7 +28,7 @@ pub fn export_to_csv(results: &[ScrapeResult], file_path: &str) -> Result<()> {
     all_keys.sort();
 
     if !all_keys.is_empty() {
-        let header: Vec<&str> = all_keys.iter().map(|s| s.as_str()).collect();
+        let header: Vec<String> = all_keys.iter().cloned().map(sanitize_cell).collect();
         wtr.write_record(&header)?;
     }
 
@@ -49,8 +49,12 @@ pub fn export_to_csv(results: &[ScrapeResult], file_path: &str) -> Result<()> {
 // ponytail: cells from web pages are untrusted; a leading =, +, -, @ would be
 // executed as a formula by Excel (CSV injection), so they get a ' prefix
 fn sanitize_cell(value: String) -> String {
-    match value.chars().next() {
-        Some('=') | Some('+') | Some('-') | Some('@') => format!("'{}", value),
+    let first = value
+        .trim_start_matches(|c: char| c.is_whitespace() || c.is_control() || c == '\u{feff}')
+        .chars()
+        .next();
+    match first {
+        Some('=' | '+' | '-' | '@') => format!("'{}", value),
         _ => value,
     }
 }
@@ -77,6 +81,21 @@ mod tests {
             bytes_fetched: 0,
             record_count: 1,
         }
+    }
+
+    #[test]
+    fn csv_header_and_values_are_protected_without_losing_key_lookup() {
+        let path = std::env::temp_dir().join(format!("headers_{}.csv", uuid::Uuid::new_v4()));
+        let input = result_with(&[("=1+1", " \t+1"), ("label", "  plain text")]);
+        export_to_csv(&[input], path.to_str().unwrap()).unwrap();
+        let mut reader = csv::Reader::from_path(&path).unwrap();
+        assert_eq!(reader.headers().unwrap().get(0), Some("'=1+1"));
+        let record = reader.records().next().unwrap().unwrap();
+        assert_eq!(record.get(0), Some("' \t+1"));
+        assert_eq!(record.get(1), Some("  plain text"));
+        assert_eq!(sanitize_cell("\u{feff}@text".into()), "'\u{feff}@text");
+        drop(reader);
+        std::fs::remove_file(path).unwrap();
     }
 
     #[test]

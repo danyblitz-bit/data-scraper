@@ -19,23 +19,24 @@ A high-performance desktop web scraper built with Rust and eframe. Extract struc
 - **Dark/Light/System Themes** — Native Windows feel
 - **Import/Export Jobs** — Share scrape configurations as YAML files
 
-## Screenshots
+## Export safety
 
-> _Screenshots coming soon_
+CSV exports from the current source protect spreadsheet cells and column headers with formula-like prefixes, including leading spaces and tabs. JSON preserves the original strings. Use only sources you are authorized to process. Keep job configurations private.
 
 ## Download
 
-Pre-built binaries available in [Releases](../../releases/latest).
+[Published releases](https://github.com/danyblitz-bit/data-scraper/releases/latest) may predate the fixes described here.
 
 Or build from source:
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/danyblitz-bit/data-scraper.git
 cd data-scraper
-cargo build --release
+cargo test --locked
+cargo build --release --locked
 ```
 
-Binary will be at `target/release/data-scraper.exe` (~17 MB, fully self-contained).
+Binary will be at `target/release/data-scraper.exe`.
 
 ## Usage
 
@@ -90,13 +91,7 @@ DataScraper is free and open source. If it saves you time:
 
 ## Report a bug
 
-Found a bug or something weird? Email **danyblitz@googlemail.com** directly. Use the subject format:
-
-```
-[TOOL-REPORT] data-scraper <what happened>
-```
-
-Attach the error message, a screenshot, and the `data_scraper.yaml` config if you have them. Reports are received automatically and a fix usually follows quickly.
+[Open an issue](https://github.com/danyblitz-bit/data-scraper/issues/new/choose) with your version, operating system, reproduction steps and the expected and actual results. Use a synthetic example. Keep personal files, configurations, tokens and sensitive logs out of public reports.
 
 ## License
 
