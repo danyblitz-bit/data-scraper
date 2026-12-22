@@ -1,22 +1,22 @@
 ---
 name: data-scraper
 description: >
-  Use ONLY when working on the Rust egui Data Scraper project at
-  C:\Users\danyb\Documents\Develope\data-scraper. Covers project structure,
+  Use when working in the Odd Studios DataScraper repository.
+  Covers the Rust and egui project structure,
   build commands, MSVC linker setup, and egui 0.35 API conventions.
 ---
 
-# Data Scraper — Rust egui Windows App
+# DataScraper for Windows
 
 High-performance Windows data scraper with native GUI, async I/O, parallel processing, and SQLite storage.
 
 ## Tech Stack
 - **GUI**: egui 0.35 + eframe 0.35
 - **Async**: tokio 1.53
-- **HTTP**: reqwest 0.13 (cookies, gzip, brotli, socks, json)
+- **HTTP**: reqwest 0.13 (gzip, brotli, SOCKS, JSON, streaming)
 - **HTML parsing**: scraper 0.27 (CSS selectors)
 - **DB**: rusqlite 0.40 (bundled, WAL mode)
-- **Parallelism**: rayon 1.12
+- **Concurrency**: Tokio tasks and a shared semaphore for HTTP requests
 - **Serialization**: serde / serde_json / serde_yaml / csv
 - **Config persistence**: YAML
 
@@ -28,7 +28,7 @@ src/
 ├── engine/
 │   ├── mod.rs
 │   ├── http_client.rs   — pooled HTTP clients, retry logic
-│   ├── parser.rs        — HTML/JSON parsing with CSS selectors
+│   ├── parser.rs        — CSS selectors for HTML and path extraction for JSON
 │   ├── scraper.rs       — ScraperEngine (semaphore throttled)
 │   └── scheduler.rs     — interval-based job scheduler
 ├── gui/
@@ -39,7 +39,7 @@ src/
 │   └── settings.rs      — config grid (concurrency, timeout, theme)
 ├── storage/
 │   ├── mod.rs
-│   ├── sqlite.rs        — Storage: jobs, results, raw_data tables
+│   ├── sqlite.rs        — SQLite storage for jobs and results
 │   └── export.rs        — CSV/JSON export
 └── types/
     ├── mod.rs
@@ -48,19 +48,16 @@ src/
 
 ## Build & Run
 
-**Critical**: MSVC `link.exe` must come before Git for Windows' `link.exe` in PATH.
-Git's `C:\Program Files\Git\usr\bin\link.exe` breaks the `cc` crate.
+Use a Visual Studio Developer PowerShell with the MSVC C++ tools and Windows SDK installed.
+Run the commands from the repository root. If Git for Windows also provides
+`link.exe`, check that PowerShell finds the MSVC linker first.
 
 ```powershell
-# Build (ensure MSVC linker is found first):
-$env:PATH = ("C:\Users\danyb\.cargo\bin;" + ($env:PATH -replace 'C:\\Program Files\\Git\\usr\\bin;?',''))
-cargo build
-
-# Run:
-cargo run
+Get-Command link.exe -All
+cargo test --locked
+cargo build --locked
+cargo run --locked
 ```
-
-MSVC `link.exe` location: `C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\link.exe`
 
 ## egui 0.35 API Notes
 - `eframe::App` trait uses `fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame)` — NOT `update()`
@@ -71,6 +68,5 @@ MSVC `link.exe` location: `C:\Program Files\Microsoft Visual Studio\18\Community
 - Grid: use `egui::Grid::new("id").num_columns(n).spacing([x,y]).min_col_width(w)`
 
 ## Git
-- Repo at `C:\Users\danyb\Documents\Develope\data-scraper`
-- Linked data folder: `C:\Users\danyb\Documents\Develope\Data Scraper`
+- Keep databases, generated exports, private job definitions and credentials out of commits.
 - Commit convention: English, imperative mood, detailed multi-line messages
