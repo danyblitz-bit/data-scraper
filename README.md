@@ -1,6 +1,6 @@
 # DataScraper
 
-A high-performance desktop web scraper built with Rust and eframe. Extract structured data from any website using CSS selectors, with built-in scheduling, concurrency, and export.
+A Windows desktop application built with Rust and eframe. Extract structured data from pages you have permission to process, schedule recurring jobs and export the results to CSV or JSON.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
 ![Rust](https://img.shields.io/badge/rust-2024-orange)
@@ -46,10 +46,12 @@ Binary will be at `target/release/data-scraper.exe`.
 4. Click **Test** to preview, then **Run** to scrape
 5. View results in the **Results** tab, export to CSV/JSON from there
 
-### Example: Scraping product prices
+### Example selectors for a product page
 
 ```
-URL: https://example.com/products
+<!-- Illustrative HTML for the selectors below -->
+<span class="product-title">Example</span>
+<span class="product-price">19.90</span>
 Selector: price
 CSS: .product-price
 Extract: Text
@@ -80,14 +82,6 @@ Settings are stored in `data_scraper.yaml` next to the executable. You can adjus
 | HTML Parser | scraper |
 | Storage | SQLite (rusqlite, bundled) |
 | Serialization | serde + serde_yaml + serde_json |
-
-## Support the Project
-
-DataScraper is free and open source. If it saves you time:
-
-- [Buy the DevTools Bundle](https://danyblitz.gumroad.com/l/zjkam) — 3 tools + a guide, pay what you want
-- [Get Pro Support](https://danyblitz.gumroad.com/l/tmdwqj) — 30-min dedicated help with setup
-- [Buy me a coffee](https://danyblitz.gumroad.com/l/hrvpiu) — one-time support
 
 ## Report a bug
 

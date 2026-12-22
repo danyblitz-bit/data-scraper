@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DataScraper — High-Performance Web Scraper for Windows</title>
-<meta name="description" content="DataScraper is a free, high-performance desktop web scraper for Windows. Extract structured data with CSS selectors, schedule recurring jobs, export to CSV/JSON.">
+<title>DataScraper — Web data extraction for Windows</title>
+<meta name="description" content="DataScraper is a free desktop web scraper for Windows. Extract structured data with CSS selectors, schedule recurring jobs, export to CSV/JSON.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
@@ -34,7 +34,7 @@
 <header>
   <div class="container">
     <h1>DataScraper</h1>
-    <p>Extract structured data from any website. CSS selectors, scheduling, concurrency, and CSV/JSON export — in a free, native Windows app.</p>
+    <p>Extract structured data from authorised web pages, schedule jobs and export CSV or JSON from a Windows desktop app.</p>
     <div>
       <span class="badge">Windows</span>
       <span class="badge">Rust + eframe</span>
@@ -42,7 +42,7 @@
       <span class="badge">MIT License</span>
     </div>
     <div class="cta">
-      <a class="btn" href="https://github.com/danyblitz-bit/data-scraper/releases/latest" download>Download for Windows</a>
+      <a class="btn" href="https://github.com/danyblitz-bit/data-scraper/releases/latest">Windows releases</a>
       <a class="btn secondary" href="https://github.com/danyblitz-bit/data-scraper">View on GitHub</a>
     </div>
   </div>
@@ -67,8 +67,8 @@
       <p>Rust-powered parallelism with throttle controls. Built-in retry, pagination following, and proxy support.</p>
     </div>
     <div class="card">
-      <h3>No Setup, No Cloud</h3>
-      <p>Single 17 MB executable. No installation, no account, no subscriptions. Your data stays on your machine.</p>
+      <h3>Local storage</h3>
+      <p>Run the portable executable on Windows. The application stores results locally in SQLite.</p>
     </div>
     <div class="card">
       <h3>Dark / Light / System</h3>
@@ -78,6 +78,7 @@
 
   <section>
     <h2>Quick Start</h2>
+    <p>The published executable predates the CSV export fixes. For the updated exporter, follow the <a style="color:#58a6ff" href="https://github.com/danyblitz-bit/data-scraper#download">build instructions</a> in the repository.</p>
     <div class="usage-steps">
       <ol>
         <li>Download the latest <code>data-scraper.exe</code> from <a href="https://github.com/danyblitz-bit/data-scraper/releases/latest" style="color:#58a6ff">Releases</a>.</li>
@@ -90,20 +91,19 @@
   </section>
 
   <section>
-    <h2>Support &amp; Bug Reports</h2>
+    <h2>Report a problem</h2>
     <div class="usage-steps">
-      <p>Found a bug or something weird? Email <strong>danyblitz@googlemail.com</strong> with the subject <code>[TOOL-REPORT] data-scraper &lt;what happened&gt;</code>, and attach the error message, a screenshot, or your <code>data_scraper.yaml</code>. Every report lands directly on the maintainer's desk and gets a fix.</p>
-      <p style="margin-top:12px">DataScraper is free and open source. If it saves you time: <a href="https://github.com/danyblitz-bit/data-scraper" style="color:#58a6ff">star it on GitHub</a>.</p>
+      <p>Use the <a href="https://github.com/danyblitz-bit/data-scraper/issues/new/choose" style="color:#58a6ff">GitHub issue form</a>. Include the version and steps to reproduce the problem using a small example with fictional data. Keep configuration files, credentials and private URLs out of public reports.</p>
     </div>
   </section>
 </div>
 
 <footer>
   <div class="container">
-    DataScraper is free and open source (MIT). Built with Rust, eframe, and Tokio.<br>
+    DataScraper is free and open source (MIT). Published by Odd Studios.<br>
     <a href="https://github.com/danyblitz-bit/data-scraper" style="color:#8b949e">GitHub</a> &nbsp;·&nbsp;
     <a href="https://github.com/danyblitz-bit/data-scraper/blob/main/README.md" style="color:#8b949e">Documentation</a> &nbsp;·&nbsp;
-    <a href="https://github.com/danyblitz-bit/data-scraper/issues/new" style="color:#8b949e">Report a bug</a>
+    <a href="https://github.com/danyblitz-bit/data-scraper/issues/new/choose" style="color:#8b949e">Report a bug</a>
   </div>
 </footer>
 </body>
